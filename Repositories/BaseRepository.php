@@ -106,7 +106,7 @@ interface BaseRepository
      * @param string|int $value
      * @param string $operator
      */
-    public function where(string $field, $value, string $operator = null);
+    public function where(string $field, $value, ?string $operator = null);
 
     /**
      * Eager relationship(s) loading

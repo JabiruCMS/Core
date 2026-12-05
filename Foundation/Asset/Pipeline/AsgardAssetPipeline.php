@@ -17,6 +17,11 @@ class AsgardAssetPipeline implements AssetPipeline
      */
     protected $js;
 
+    /**
+     * @var AssetManager
+     */
+    protected $assetManager;
+
     public function __construct(AssetManager $assetManager)
     {
         $this->css = new Collection();

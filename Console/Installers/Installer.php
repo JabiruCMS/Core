@@ -14,6 +14,12 @@ class Installer
      */
     protected $scripts = [];
 
+    protected Application $app;
+
+    protected Filesystem $finder;
+
+    protected Composer $composer;
+
     /**
      * @param Filesystem  $finder
      * @param Application $app

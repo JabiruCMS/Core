@@ -230,7 +230,7 @@ abstract class BaseCacheDecorator implements BaseRepository
     /**
      * @inheritdoc
      */
-    public function where(string $field, $value, string $operator = null)
+    public function where(string $field, $value, ?string $operator = null)
     {
         return $this->remember(function () use ($field, $value, $operator) {
             return $this->repository->where($field, $value, $operator);

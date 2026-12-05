@@ -128,7 +128,7 @@ class ThemeManager implements \Countable
     /**
      * Counts all themes
      */
-    public function count()
+    public function count(): int
     {
         return count($this->all());
     }

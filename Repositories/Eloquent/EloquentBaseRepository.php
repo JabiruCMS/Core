@@ -206,7 +206,7 @@ abstract class EloquentBaseRepository implements BaseRepository
     /**
      * @inheritdoc
      */
-    public function where(string $field, $value, string $operator = null)
+    public function where(string $field, $value, ?string $operator = null)
     {
         if ($operator === null) {
             $operator = '=';
