@@ -37,19 +37,14 @@ class Composer extends \Illuminate\Support\Composer
     }
 
     /**
-     * Update all composer packages.
+     * Update all composer packages, or the given one.
      *
-     * @param  string $package
+     * @param  string|null $package
      * @return void
      */
     public function update($package = null)
     {
-        if (!is_null($package)) {
-            $package = '"' . $package . '"';
-        }
-        $process = $this->getProcess();
-        $process->setCommandLine(trim($this->findComposer() . ' update ' . $package));
-        $process->run($this->output);
+        $this->runComposer(array_filter(['update', $package]));
     }
 
     /**
@@ -60,12 +55,7 @@ class Composer extends \Illuminate\Support\Composer
      */
     public function install($package)
     {
-        if (!is_null($package)) {
-            $package = '"' . $package . '"';
-        }
-        $process = $this->getProcess();
-        $process->setCommandLine(trim($this->findComposer() . ' require ' . $package));
-        $process->run($this->output);
+        $this->runComposer(array_filter(['require', $package]));
     }
 
     /**
@@ -73,18 +63,19 @@ class Composer extends \Illuminate\Support\Composer
      */
     public function dumpAutoload()
     {
-        $process = $this->getProcess();
-        $process->setCommandLine(trim($this->findComposer() . ' dump-autoload -o'));
-        $process->run($this->output);
+        $this->runComposer(['dump-autoload', '-o']);
     }
 
     public function remove($package)
     {
-        if (!is_null($package)) {
-            $package = '"' . $package . '"';
-        }
-        $process = $this->getProcess();
-        $process->setCommandLine(trim($this->findComposer() . ' remove ' . $package));
-        $process->run($this->output);
+        $this->runComposer(array_filter(['remove', $package]));
+    }
+
+    /**
+     * Since Laravel 10, getProcess() takes the command as an array and findComposer() returns one.
+     */
+    private function runComposer(array $arguments): void
+    {
+        $this->getProcess([...$this->findComposer(), ...$arguments])->run($this->output);
     }
 }
