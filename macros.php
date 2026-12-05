@@ -1,5 +1,8 @@
 <?php
 
+// Macros are registered on the builder classes directly (static): module files are included while
+// providers register, before the Form/Html facades can be resolved.
+
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\ViewErrorBag;
 
@@ -19,7 +22,7 @@ use Illuminate\Support\ViewErrorBag;
  *
  * @return HtmlString
  */
-Form::macro('i18nInput', function ($name, $title, ViewErrorBag $errors, $lang, $object = null, array $options = []) {
+\LaravelLux\Html\FormBuilder::macro('i18nInput', function ($name, $title, ViewErrorBag $errors, $lang, $object = null, array $options = []) {
     $options = array_merge(['class' => 'form-control', 'placeholder' => $title], $options);
 
     $string = "<div class='form-group " . ($errors->has($lang . '.' . $name) ? ' has-error' : '') . "'>";
@@ -50,7 +53,7 @@ Form::macro('i18nInput', function ($name, $title, ViewErrorBag $errors, $lang, $
  *
  * @return HtmlString
  */
-Form::macro('i18nInputOfType', function ($type, $name, $title, ViewErrorBag $errors, $lang, $object = null, array $options = []) {
+\LaravelLux\Html\FormBuilder::macro('i18nInputOfType', function ($type, $name, $title, ViewErrorBag $errors, $lang, $object = null, array $options = []) {
     $options = array_merge(['class' => 'form-control', 'placeholder' => $title], $options);
 
     $string = "<div class='form-group " . ($errors->has($lang . '.' . $name) ? ' has-error' : '') . "'>";
@@ -80,7 +83,7 @@ Form::macro('i18nInputOfType', function ($type, $name, $title, ViewErrorBag $err
  *
  * @return HtmlString
  */
-Form::macro('i18nTextarea', function ($name, $title, ViewErrorBag $errors, $lang, $object = null, array $options = []) {
+\LaravelLux\Html\FormBuilder::macro('i18nTextarea', function ($name, $title, ViewErrorBag $errors, $lang, $object = null, array $options = []) {
     $options = array_merge(['class' => 'ckeditor', 'rows' => 10, 'cols' => 10], $options);
 
     $string = "<div class='form-group " . ($errors->has($lang . '.' . $name) ? ' has-error' : '') . "'>";
@@ -110,7 +113,7 @@ Form::macro('i18nTextarea', function ($name, $title, ViewErrorBag $errors, $lang
  *
  * @return HtmlString
  */
-Form::macro('i18nCheckbox', function ($name, $title, ViewErrorBag $errors, $lang, $object = null) {
+\LaravelLux\Html\FormBuilder::macro('i18nCheckbox', function ($name, $title, ViewErrorBag $errors, $lang, $object = null) {
     $string = "<div class='checkbox" . ($errors->has($lang . '.' . $name) ? ' has-error' : '') . "'>";
     $string .= "<label for='{$lang}[{$name}]'>";
     $string .= "<input id='{$lang}[{$name}]' name='{$lang}[{$name}]' type='checkbox' class='flat-blue'";
@@ -143,7 +146,7 @@ Form::macro('i18nCheckbox', function ($name, $title, ViewErrorBag $errors, $lang
  *
  * @return HtmlString
  */
-Form::macro('i18nSelect', function ($name, $title, ViewErrorBag $errors, $lang, array $choice, $object = null, array $options = []) {
+\LaravelLux\Html\FormBuilder::macro('i18nSelect', function ($name, $title, ViewErrorBag $errors, $lang, array $choice, $object = null, array $options = []) {
     if (array_key_exists('multiple', $options)) {
         $nameForm = "{$lang}[$name][]";
     } else {
@@ -176,7 +179,7 @@ Form::macro('i18nSelect', function ($name, $title, ViewErrorBag $errors, $lang, 
     return new HtmlString($string);
 });
 
-Form::macro('i18nFile', function ($name, $title, ViewErrorBag $errors, $lang, $object = null, array $options = []) {
+\LaravelLux\Html\FormBuilder::macro('i18nFile', function ($name, $title, ViewErrorBag $errors, $lang, $object = null, array $options = []) {
     if (array_key_exists('multiple', $options)) {
         $nameForm = "{$lang}[$name][]";
     } else {
@@ -217,7 +220,7 @@ Form::macro('i18nFile', function ($name, $title, ViewErrorBag $errors, $lang, $o
  *
  * @return HtmlString
  */
-Form::macro('normalInput', function ($name, $title, ViewErrorBag $errors, $object = null, array $options = []) {
+\LaravelLux\Html\FormBuilder::macro('normalInput', function ($name, $title, ViewErrorBag $errors, $object = null, array $options = []) {
     $options = array_merge(['class' => 'form-control', 'placeholder' => $title], $options);
 
     $string = "<div class='form-group " . ($errors->has($name) ? ' has-error' : '') . "'>";
@@ -247,7 +250,7 @@ Form::macro('normalInput', function ($name, $title, ViewErrorBag $errors, $objec
  *
  * @return HtmlString
  */
-Form::macro('normalInputOfType', function ($type, $name, $title, ViewErrorBag $errors, $object = null, array $options = []) {
+\LaravelLux\Html\FormBuilder::macro('normalInputOfType', function ($type, $name, $title, ViewErrorBag $errors, $object = null, array $options = []) {
     $options = array_merge(['class' => 'form-control', 'placeholder' => $title], $options);
 
     $string = "<div class='form-group " . ($errors->has($name) ? ' has-error' : '') . "'>";
@@ -277,7 +280,7 @@ Form::macro('normalInputOfType', function ($type, $name, $title, ViewErrorBag $e
  *
  * @return HtmlString
  */
-Form::macro('normalTextarea', function ($name, $title, ViewErrorBag $errors, $object = null, array $options = []) {
+\LaravelLux\Html\FormBuilder::macro('normalTextarea', function ($name, $title, ViewErrorBag $errors, $object = null, array $options = []) {
     $options = array_merge(['class' => 'ckeditor', 'rows' => 10, 'cols' => 10], $options);
 
     $string = "<div class='form-group " . ($errors->has($name) ? ' has-error' : '') . "'>";
@@ -306,7 +309,7 @@ Form::macro('normalTextarea', function ($name, $title, ViewErrorBag $errors, $ob
  *
  * @return HtmlString
  */
-Form::macro('normalCheckbox', function ($name, $title, ViewErrorBag $errors, $object = null) {
+\LaravelLux\Html\FormBuilder::macro('normalCheckbox', function ($name, $title, ViewErrorBag $errors, $object = null) {
     $string = "<div class='checkbox" . ($errors->has($name) ? ' has-error' : '') . "'>";
     $string .= "<input type='hidden' value='0' name='{$name}'/>";
     $string .= "<label for='$name'>";
@@ -339,7 +342,7 @@ Form::macro('normalCheckbox', function ($name, $title, ViewErrorBag $errors, $ob
  *
  * @return HtmlString
  */
-Form::macro('normalSelect', function ($name, $title, ViewErrorBag $errors, array $choice, $object = null, array $options = []) {
+\LaravelLux\Html\FormBuilder::macro('normalSelect', function ($name, $title, ViewErrorBag $errors, array $choice, $object = null, array $options = []) {
     if (array_key_exists('multiple', $options)) {
         $nameForm = $name . '[]';
     } else {
@@ -372,7 +375,7 @@ Form::macro('normalSelect', function ($name, $title, ViewErrorBag $errors, array
     return new HtmlString($string);
 });
 
-Form::macro('normalFile', function ($name, $title, ViewErrorBag $errors, $object = null, array $options = []) {
+\LaravelLux\Html\FormBuilder::macro('normalFile', function ($name, $title, ViewErrorBag $errors, $object = null, array $options = []) {
     $options = array_merge(['class' => 'form-control', 'placeholder' => $title,'multiple'=>'multiple'], $options);
 
     $string = "<div class='form-group " . ($errors->has($name) ? ' has-error' : '') . "'>";

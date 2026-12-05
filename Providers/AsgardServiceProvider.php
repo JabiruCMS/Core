@@ -6,7 +6,6 @@ use Illuminate\Foundation\AliasLoader;
 use Illuminate\Support\ServiceProvider;
 use Modules\Translation\Providers\TranslationServiceProvider;
 use Nwidart\Modules\Facades\Module;
-use Nwidart\Modules\LaravelModulesServiceProvider;
 
 class AsgardServiceProvider extends ServiceProvider
 {
@@ -16,7 +15,8 @@ class AsgardServiceProvider extends ServiceProvider
             $this->app->register(TranslationServiceProvider::class);
         }
 
-        $this->app->register(LaravelModulesServiceProvider::class);
+        // modules are registered at boot time, as with nwidart 9 - see AsgardModulesServiceProvider
+        $this->app->register(AsgardModulesServiceProvider::class);
 
         $loader = AliasLoader::getInstance();
         $loader->alias('Module', Module::class);
