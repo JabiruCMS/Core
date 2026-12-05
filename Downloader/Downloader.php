@@ -149,7 +149,7 @@ class Downloader
         if ($githubReleases->getStatusCode() === 404) {
             throw new \Exception('No releases were found for this package.');
         }
-        $response = \GuzzleHttp\json_decode($githubReleases->getBody()->getContents());
+        $response = json_decode($githubReleases->getBody()->getContents(), flags: JSON_THROW_ON_ERROR);
 
         $this->tagName = $response->tag_name;
 
